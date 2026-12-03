@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  customer
+  admin
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
+  password_hash String
+  role          Role     @default(customer)
+  created_at    DateTime @default(now())
+  cart          Cart?
+
+  @@map("users")
+}
+
+model Product {
+  id             Int        @id @default(autoincrement())
+  title          String
+  description    String     @db.Text
+  price          Float
+  rating         Float      @default(0)
+  images         Json       // В MySQL массив URL хранится как JSON: ["url1", "url2", "url3"]
+  stock_quantity Int        @default(0)
+  created_at     DateTime   @default(now())
+  cartItems      CartItem[]
+
+  @@map("products")
+}
+
+model Cart {
+  id      Int        @id @default(autoincrement())
+  user_id Int        @unique
+  user    User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  items   CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id         Int     @id @default(autoincrement())
+  cart_id    Int
+  product_id Int
+  quantity   Int     @default(1)
+  cart       Cart    @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [product_id], references: [id], onDelete: Cascade)
+
+  @@unique([cart_id, product_id])
+  @@map("cart_items")
+}
+
+model PromoCode {
+  id                  Int     @id @default(autoincrement())
+  code                String  @unique
+  discount_percentage Int
+  is_active           Boolean @default(true)
+
+  @@map("promo_codes")
+}
