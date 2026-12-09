@@ -4,7 +4,7 @@
 
 ## Публичные ссылки (Деплой и документация)
 * **Base API URL:** `https://techstore-backend-bxan.onrender.com`
-* **Интерактивная документация (Swagger UI):** `https://techstore-backend-bxan.onrender.com/api/docs/`
+* **Интерактивная документация (Swagger UI):** `https://techstore-backend-bxan.onrender.com/api/docs`
 * **Health Check:** `https://techstore-backend-bxan.onrender.com/api/health`
 
 ## Технологический стек и инфраструктура
