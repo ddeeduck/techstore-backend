@@ -7,6 +7,8 @@
 * **Интерактивная документация (Swagger UI):** `https://techstore-backend-bxan.onrender.com/api/docs`
 * **Health Check:** `https://techstore-backend-bxan.onrender.com/api/health`
 
+**Полный сайт:** `https://techstore-frontend-wwfw.onrender.com/`
+
 ## Технологический стек и инфраструктура
 * **Runtime & Framework:** Node.js (LTS), Express, TypeScript
 * **СУБД и ORM:** MySQL 8.0+ / TiDB Cloud (Serverless MySQL), Prisma ORM
